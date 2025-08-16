@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Test Systems — 測試與量測解決方案</title>
+  <meta name="description" content="原創企業官網單檔HTML範本：測試與量測解決方案、產品型錄、產業應用、資源文章、聯繫表單。" />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --line: #263143;
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-lg: 28px;
+    }
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#070b16 0%, #0b1220 45%, #0b1220 100%);color:var(--text);font-family:ui-sans-serif, -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans TC", Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;gap:.6rem;align-items:center;padding:.85rem 1.1rem;border-radius:12px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:white;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--muted);background:rgba(255,255,255,.04)}
+    .chip{display:inline-flex;padding:.35rem .6rem;border-radius:999px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);font-size:.8rem;color:#bfdbfe}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.6);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+    .nav a.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.4px}
+    .logo-mark{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 180deg at 50% 50%, #60a5fa, #34d399, #a78bfa, #60a5fa);box-shadow:0 6px 20px rgba(96,165,250,.45)}
+    .navlinks{display:flex;gap:1rem;align-items:center}
+    .navlinks a{padding:.55rem .8rem;border-radius:10px;color:#cbd5e1}
+    .navlinks a:hover{background:rgba(255,255,255,.06)}
+    .menu-btn{display:none}
+
+    .hero{position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:320px;background:radial-gradient(60% 60% at 30% 40%,rgba(96,165,250,.3),transparent 60%), radial-gradient(60% 60% at 70% 60%,rgba(52,211,153,.18),transparent 60%)}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:72px 0}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow)}
+    h1{font-size:clamp(2rem, 3.6vw, 3.4rem);line-height:1.15;margin:0 0 12px}
+    .lead{color:#cbd5e1;font-size:1.1rem}
+    .hero .cta{display:flex;gap:.8rem;margin-top:18px;flex-wrap:wrap}
+    .meter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .meter .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+    .kpi .v{font-size:1.4rem;font-weight:700}
+    .kpi .l{color:var(--muted);font-size:.85rem}
+
+    .section{padding:56px 0}
+    .section h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:0 0 10px}
+    .section p.sub{color:var(--muted);margin:0 0 24px}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .card .title{font-weight:700}
+    .card .desc{color:#cbd5e1}
+    .card .more{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#bfdbfe}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+    .pill-list{display:flex;flex-wrap:wrap;gap:10px}
+
+    .resource{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:14px;border:1px dashed rgba(255,255,255,.16);border-radius:14px}
+    .thumb{width:120px;height:80px;border-radius:12px;background:linear-gradient(160deg,#94a3b8,#64748b)}
+
+    .cta-banner{margin-top:28px;padding:22px;border-radius:22px;border:1px solid rgba(96,165,250,.35);background:linear-gradient(100deg,rgba(96,165,250,.18),rgba(255,255,255,.02))}
+
+    .form{display:grid;gap:12px}
+    .form label{font-size:.92rem;color:#cbd5e1}
+    .form input, .form select, .form textarea{width:100%;padding:12px 14px;background:#0b1426;border:1px solid #243049;color:var(--text);border-radius:12px}
+    .form button{justify-self:start}
+
+    footer{border-top:1px solid var(--line);margin-top:60px}
+    .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px;padding:36px 0;color:#cbd5e1}
+    .foot h4{margin:0 0 8px;color:#e5e7eb}
+    .foot a{color:#cbd5e1}
+    .subfoot{display:flex;justify-content:space-between;align-items:center;padding:16px 0;color:#94a3b8;border-top:1px solid var(--line)}
+
+    .shadow-card{position:relative}
+    .shadow-card::after{content:"";position:absolute;inset:auto 10% -14px 10%;height:20px;background:radial-gradient(50% 100% at 50% 0%, rgba(0,0,0,.4), transparent 70%);filter:blur(10px);}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr;gap:1rem}
+      .cards{grid-template-columns:1fr 1fr}
+      .grid-2{grid-template-columns:1fr}
+      .foot{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .navlinks{display:none}
+      .menu-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .7rem;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e5e7eb}
+      .cards{grid-template-columns:1fr}
+      .foot{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#" aria-label="Acme Test Systems 首頁">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Acme Test Systems</span>
+      </a>
+      <nav class="navlinks" aria-label="主選單">
+        <a href="#solutions">解決方案</a>
+        <a href="#products">產品</a>
+        <a href="#industries">產業應用</a>
+        <a href="#resources">資源中心</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+      <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile').showModal()">選單</button>
+    </div>
+  </header>
+
+  <dialog class="mobile" style="margin:auto;border:none;padding:0;background:transparent">
+    <div class="container" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>選單</strong>
+        <button class="btn ghost" onclick="this.closest('dialog').close()">關閉</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <a href="#solutions" onclick="document.querySelector('.mobile').close()">解決方案</a>
+        <a href="#products" onclick="document.querySelector('.mobile').close()">產品</a>
+        <a href="#industries" onclick="document.querySelector('.mobile').close()">產業應用</a>
+        <a href="#resources" onclick="document.querySelector('.mobile').close()">資源中心</a>
+        <a href="#contact" onclick="document.querySelector('.mobile').close()">聯絡我們</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero">
+      <div class="container wrap">
+        <div class="hero-card shadow-card">
+          <span class="badge">原創模板 · 無版權素材</span>
+          <h1>萬用型材料與元件 <br/> 測試量測解決方案</h1>
+          <p class="lead">從研發到量產，以可擴充的模組化平台，協助團隊完成拉伸、壓縮、彎曲、疲勞、衝擊等測試。可整合自動化、影像量測與報表系統。</p>
+          <div class="cta">
+            <a class="btn" href="#contact">取得顧問諮詢</a>
+            <a class="btn ghost" href="#products">瀏覽產品型錄</a>
+          </div>
+          <div class="meter">
+            <div class="kpi"><div class="v">99.95%</div><div class="l">系統可用率</div></div>
+            <div class="kpi"><div class="v">5000+</div><div class="l">全球安裝數</div></div>
+            <div class="kpi"><div class="v">ISO/ASTM</div><div class="l">多規範支援</div></div>
+          </div>
+        </div>
+        <div class="shadow-card" aria-hidden="true">
+          <svg viewBox="0 0 600 420" role="img" aria-label="產品示意" style="width:100%;height:auto;background:linear-gradient(180deg,#0b1528,#0b1220);border:1px solid var(--line);border-radius:22px">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#g1)">
+              <rect x="40" y="40" width="520" height="340" rx="18" opacity=".6"/>
+              <rect x="65" y="65" width="470" height="290" rx="14" opacity=".45"/>
+              <rect x="90" y="90" width="420" height="240" rx="10" opacity=".3"/>
+              <path d="M120 320 l140 -200 l120 140 l80 -110" stroke-width="3"/>
+              <circle cx="120" cy="320" r="5"/>
+              <circle cx="260" cy="120" r="5"/>
+              <circle cx="380" cy="260" r="5"/>
+              <circle cx="460" cy="150" r="5"/>
+            </g>
+            <g fill="#cbd5e1">
+              <text x="60" y="28" font-size="14">系統儀表板</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions" class="section">
+      <div class="container">
+        <h2>解決方案</h2>
+        <p class="sub">以模組化架構涵蓋多種試驗類型，並可隨需求擴充感測、夾具與軟體模組。</p>
+        <div class="cards">
+          <article class="card">
+            <div class="chip">萬用試驗</div>
+            <div class="title">拉伸 / 壓縮 / 彎曲</div>
+            <p class="desc">支援力—位移、應力—應變控制，含自動尋零、保護曲線、極限保護與結果報表。</p>
+            <div class="more"><span>了解更多</span><span>→</span></div>
+          </article>
+          <article class="card">
+            <div class="chip">動態疲勞</div>
+            <div class="title">高週 / 低週疲勞</div>
+            <p class="desc">涵蓋正弦、方波、隨機載入；支援多通道同步與熱機循環。</p>
+            <div class="more"><span>了解更多</span><span>→</span></div>
+          </article>
+          <article class="card">
+            <div class="chip">衝擊測試</div>
+            <div class="title">落錘 / 擺錘</div>
+            <p class="desc">高速資料擷取與影像同步，適用塑膠、薄膜、複材。</p>
+            <div class="more"><span>了解更多</span><span>→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h2>產品型錄</h2>
+            <p class="sub">單柱、雙柱至高載荷框架；配合各式夾治具、環境箱與影像延伸儀。</p>
+            <ul class="pill-list">
+              <li class="badge">桌上型 5–50 kN</li>
+              <li class="badge">落地型 100–600 kN</li>
+              <li class="badge">高速動態 1–50 kN</li>
+              <li class="badge">環境試驗 −70–300°C</li>
+            </ul>
+            <div class="cta" style="margin-top:14px">
+              <a class="btn" href="#contact">索取報價</a>
+              <a class="btn ghost" href="#resources">下載型錄 (PDF)</a>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card"><div class="title">單柱萬用試驗機</div><p class="desc">適合教育與研發單位，輕巧省空間。</p><div class="more"><span>規格</span><span>→</span></div></article>
+            <article class="card"><div class="title">雙柱萬用試驗機</div><p class="desc">中高載荷應用，支援多種感測器。</p><div class="more"><span>規格</span><span>→</span></div></article>
+            <article class="card"><div class="title">動態疲勞系統</div><p class="desc">電磁或伺服液壓驅動，耐久與隨機譜。</p><div class="more"><span>規格</span><span>→</span></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries" class="section">
+      <div class="container">
+        <h2>產業應用</h2>
+        <p class="sub">覆蓋金屬、塑膠、電子、醫材、航太、汽車、建材與紡織等。</p>
+        <div class="cards">
+          <article class="card"><div class="title">金屬與複材</div><p class="desc">拉伸、疲勞、斷裂韌性與疲勞裂紋成長。</p><div class="more"><span>應用手冊</span><span>→</span></div></article>
+          <article class="card"><div class="title">聚合物與薄膜</div><p class="desc">熱機循環、衝擊與撕裂，黏彈特性。</p><div class="more"><span>應用手冊</span><span>→</span></div></article>
+          <article class="card"><div class="title">醫療器材</div><p class="desc">導管、縫合線、骨釘與支架規範測試。</p><div class="more"><span>應用手冊</span><span>→</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="section">
+      <div class="container">
+        <h2>資源中心</h2>
+        <p class="sub">白皮書、應用筆記與教學影片，協助你更快導入與驗證。</p>
+        <div class="grid-2">
+          <div class="resource">
+            <div class="thumb" aria-hidden="true"></div>
+            <div>
+              <div class="title">萬用試驗機選型指南</div>
+              <p class="desc">如何依材料、行程、速度與精度選擇適合的主機與夾治具。</p>
+            </div>
+          </div>
+          <div class="resource">
+            <div class="thumb" aria-hidden="true"></div>
+            <div>
+              <div class="title">疲勞測試常見問題</div>
+              <p class="desc">載入型態、R 比與波形定義，資料擷取與安全保護設計。</p>
+            </div>
+          </div>
+          <div class="resource">
+            <div class="thumb" aria-hidden="true"></div>
+            <div>
+              <div class="title">影像延伸儀入門</div>
+              <p class="desc">無接觸量測原理、標記方式與誤差來源。</p>
+            </div>
+          </div>
+          <div class="resource">
+            <div class="thumb" aria-hidden="true"></div>
+            <div>
+              <div class="title">報表自動化</div>
+              <p class="desc">如何將測試流程與檢驗報告整合，縮短交期。</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta-banner">
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+            <div>
+              <div style="font-weight:700">需要產品型錄或測試規範速查表？</div>
+              <div style="color:#cbd5e1">留下信箱，即可收到下載連結與更新。</div>
+            </div>
+            <form class="form" onsubmit="event.preventDefault(); alert('已送出，感謝！');" style="grid-auto-flow:column;grid-auto-columns:1fr;align-items:end">
+              <label style="display:none" for="email">Email</label>
+              <input id="email" type="email" placeholder="name@example.com" required />
+              <button class="btn" type="submit">訂閱</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h2>聯絡我們</h2>
+            <p class="sub">告訴我們你的測試需求與規範，顧問將協助你擬定組態與預算。</p>
+            <form class="form" onsubmit="event.preventDefault(); alert('表單已提交，我們會盡快與你聯繫！');">
+              <div>
+                <label for="name">姓名</label>
+                <input id="name" name="name" required />
+              </div>
+              <div>
+                <label for="company">公司 / 單位</label>
+                <input id="company" name="company" />
+              </div>
+              <div>
+                <label for="email2">Email</label>
+                <input id="email2" type="email" name="email" required />
+              </div>
+              <div>
+                <label for="subject">需求類別</label>
+                <select id="subject" name="subject">
+                  <option>萬用試驗機</option>
+                  <option>動態疲勞系統</option>
+                  <option>衝擊/落錘</option>
+                  <option>影像與感測</option>
+                  <option>其他</option>
+                </select>
+              </div>
+              <div>
+                <label for="msg">需求說明</label>
+                <textarea id="msg" name="msg" rows="4" placeholder="材質、試驗標準、負載/行程/速度、治具與數量…"></textarea>
+              </div>
+              <button class="btn" type="submit">送出</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="title">全球據點</div>
+            <p class="desc">台北 · 東京 · 慕尼黑 · 波士頓 · 新加坡</p>
+            <div class="title" style="margin-top:8px">客服與維護</div>
+            <p class="desc">提供校正、維護、訓練與升級方案，保障量測可靠性與系統可用率。</p>
+            <div class="title" style="margin-top:8px">法規與相容性</div>
+            <p class="desc">支援 ISO 6892、ASTM D638、ASTM E8 等常見規範，並提供驗證文件。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span><span>Acme Test Systems</span></a>
+        <p style="color:#94a3b8;margin-top:8px">原創示範網站。你可以自由替換文字、圖片與配色，作為公司官網或產品登陸頁的基礎。</p>
+      </div>
+      <div>
+        <h4>產品</h4>
+        <a href="#products">萬用試驗機</a><br/>
+        <a href="#products">動態疲勞</a><br/>
+        <a href="#products">衝擊系統</a>
+      </div>
+      <div>
+        <h4>解決方案</h4>
+        <a href="#solutions">自動化量測</a><br/>
+        <a href="#solutions">報表整合</a><br/>
+        <a href="#solutions">教育訓練</a>
+      </div>
+      <div>
+        <h4>資源</h4>
+        <a href="#resources">白皮書</a><br/>
+        <a href="#resources">影片</a><br/>
+        <a href="#resources">下載</a>
+      </div>
+    </div>
+    <div class="container subfoot">
+      <div>© <span id="y">2025</span> Acme Test Systems. All rights reserved.</div>
+      <div style="display:flex;gap:12px">
+        <a href="#">隱私權</a>
+        <a href="#">條款</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
